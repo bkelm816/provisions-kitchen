@@ -10,9 +10,9 @@
 <main>
 <p class="app"><a href="../support/">Provisions Kitchen</a></p>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective October 29, 2026</p>
+<p class="meta">Effective November 1, 2026</p>
 
-<p>Provisions Kitchen ("Provisions") plans a household's meals, builds the grocery list, and estimates what it costs at a Kroger-family store, such as Kroger or Harris Teeter. It's made by Brandon Kelm, an individual developer. Questions or requests: <a href="mailto:bkelm816@gmail.com">bkelm816@gmail.com</a>.</p>
+<p>Provisions Kitchen ("Provisions") plans a household's meals, builds the grocery list, and estimates what it costs at a Kroger-family store, such as Kroger or Harris Teeter, or at Walmart. It's made by Brandon Kelm, an individual developer. Questions or requests: <a href="mailto:bkelm816@gmail.com">bkelm816@gmail.com</a>.</p>
 
 <h2>In short</h2>
 <ul>
@@ -23,23 +23,29 @@
 </ul>
 
 <h2>What my price server receives</h2>
-<p>Prices come from Kroger (for Kroger and its other stores, such as Harris Teeter) through a small server I run on Amazon Web Services. To answer the app, it receives:</p>
+<p>Prices come from Kroger (for Kroger and its other stores, such as Harris Teeter) and from Walmart, through a small server I run on Amazon Web Services. To answer the app, it receives:</p>
 <ul>
-<li><strong>A ZIP code</strong>, to find Kroger-family stores near you. You type it, or the app works it out on your phone from your location if you allow that.</li>
-<li><strong>The store you picked</strong>, as Kroger's store number.</li>
+<li><strong>A ZIP code</strong>, to find Kroger-family and Walmart stores near you. You type it, or the app works it out on your phone from your location if you allow that.</li>
+<li><strong>The store you picked</strong>, as Kroger's or Walmart's store number.</li>
 <li><strong>Grocery item names</strong>, such as "black beans", to search for products.</li>
-<li><strong>Kroger product numbers</strong>, to look up their prices.</li>
+<li><strong>Kroger or Walmart product numbers</strong>, to look up their prices.</li>
 </ul>
 <p>The server never receives your name, Apple ID, email, contacts, or your recipes and plans. It doesn't log who asked for what.</p>
-<p>The server keeps Kroger's answers for a while, so it doesn't have to ask Kroger again: store lists for up to 90 days, product searches and prices for up to 30 days, and less when Kroger asks for less. They're deleted automatically. These copies are keyed by ZIP code, store, search words or product number, never by person.</p>
+<p>The server keeps Kroger's and Walmart's answers for a while, so it doesn't have to ask them again: store lists for up to 90 days, product searches and prices for up to 30 days, and less when Kroger asks for less. They're deleted automatically. These copies are keyed by ZIP code, store, search words or product number, never by person.</p>
 <p><strong>App check.</strong> So that only the real app can use the price server, the app proves to it that it's the genuine Provisions on a real Apple device, using Apple's App Attest. For that, the server keeps a random key that your copy of the app created, with its public half and a counter. It's kept apart from everything the app asks for and isn't linked to you. It's deleted automatically after a year without use, and deleting the app makes a new one if you install it again.</p>
-<p><strong>Price history.</strong> If it's ever turned on, the server keeps the prices it fetched from Kroger for up to a year, to tell you when a price is the lowest in 8 weeks. That history holds only products, stores and prices, nothing about any user.</p>
+<p><strong>Price history.</strong> The server keeps the prices it fetched from Kroger for up to a year, with Kroger's permission, to tell you when a price is the lowest in 8 weeks. That history holds only products, stores and prices, nothing about any user. It keeps no history of Walmart's prices.</p>
 
 <h2>Kroger</h2>
-<p>Product names, sizes, prices and photos come from Kroger's public developer API. Product photos load directly from Kroger's image servers, so Kroger sees your device's internet address when they load, as with any website. <a href="https://www.kroger.com/i/privacy-policy">Kroger's privacy policy</a> applies to that. Provisions isn't affiliated with or endorsed by Kroger or Harris Teeter.</p>
+<p>At a Kroger-family store, product names, sizes, prices and photos come from Kroger's public developer API. Product photos load directly from Kroger's image servers, so Kroger sees your device's internet address when they load, as with any website. <a href="https://www.kroger.com/i/privacy-policy">Kroger's privacy policy</a> applies to that. Provisions isn't affiliated with or endorsed by Kroger, Harris Teeter or Walmart.</p>
+
+<h2>Walmart</h2>
+<p>At a Walmart store, product names, sizes, prices and photos come from Walmart's developer API for partners, Walmart I/O. Product photos load directly from Walmart's image servers, so Walmart sees your device's internet address when they load. "View at Walmart" opens the product's page on Walmart.com in Safari. <a href="https://corporate.walmart.com/privacy-security/walmart-privacy-notice">Walmart's privacy notice</a> applies to both. WALMART.COM SM is a service mark of Wal-Mart.com USA, LLC and Wal-Mart Stores, Inc.</p>
 
 <h2>iCloud and your household</h2>
 <p>Recipes, meal plans, grocery lists, settings and photos are stored with Apple's CloudKit in your iCloud account, and shared only with people you invite to your household. I can't read them. <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> applies. The app also works without iCloud, keeping everything on the phone.</p>
+
+<h2>Purchases</h2>
+<p>Provisions Plus and tips are bought through Apple's In-App Purchase. Apple processes the payment; I never receive your card or payment details, your name or your Apple ID. The app checks what you've bought with Apple's StoreKit on the phone, and nothing about your purchases is sent to my server. Apple shares sales reports with developers that don't identify you. <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> applies to payments.</p>
 
 <h2>What stays on your phone</h2>
 <ul>
