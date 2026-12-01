@@ -72,6 +72,80 @@
 <li>To keep recipes out of Home Screen search, turn off Search for Provisions in the Settings app.</li>
 </ul>
 
+<h2>The list and dinner with Siri and Shortcuts</h2>
+<ul>
+<li>Ask Siri "What's on my list in Provisions", "Add to my list in Provisions" or "What's for dinner in Provisions". The app doesn't need to be open.</li>
+<li>In the Shortcuts app, Provisions has Get Grocery List, Add to Grocery List, Check Off Item, Get Meals and What's for Dinner, to use in your own shortcuts and automations.</li>
+<li>Use Home Assistant? With Provisions Plus, the <a href="#home-assistant">Home Assistant connection</a> below keeps your list in step both ways on its own. Without it, a Shortcuts automation can copy the list one way: every morning, say, or when Provisions closes, run Get Grocery List, then Repeat with Each, then the Home Assistant app's Perform Action with <code>todo.add_item</code>, with your to-do list as the target and the Repeat Item's Name as the item.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant</h2>
+<p>With Provisions Plus, Provisions keeps your own Home Assistant in step. Your grocery list becomes a Home Assistant to-do list, the next two weeks' meals go on a calendar, and sensors show tonight's dinner and when to start it. Check something off on a kitchen tablet, or say "add milk to the grocery list" to your voice assistant, and it's on your phone's List. Everything goes straight from your phone to your Home Assistant and nowhere else.</p>
+
+<h3>1. Make a list and a calendar in Home Assistant</h3>
+<ol>
+<li>In Home Assistant, go to <strong>Settings → Devices &amp; services → Add Integration</strong>, choose <strong>Local To-do</strong>, and name it <strong>Groceries</strong>. Provisions picks a list with that name by itself.</li>
+<li>For the meals (optional), add <strong>Local Calendar</strong> the same way and name it <strong>Meals</strong>.</li>
+</ol>
+
+<h3>2. Make a token</h3>
+<ol>
+<li>In Home Assistant, open your profile (your name at the bottom of the sidebar), then the <strong>Security</strong> tab.</li>
+<li>Under <strong>Long-lived access tokens</strong>, choose <strong>Create token</strong>, name it "Provisions", and copy it. Home Assistant shows it only once.</li>
+<li>Use an administrator's account if you want the meal sensors. Home Assistant lets only administrators set them. The list and the calendar work with any account.</li>
+</ol>
+
+<h3>3. Connect Provisions</h3>
+<ol>
+<li>In Provisions, open <strong>Settings → Home Assistant</strong>.</li>
+<li>Type your Home Assistant's address:
+  <ul>
+  <li><strong>At home only:</strong> <code>homeassistant.local:8123</code>, or its IP address, like <code>192.168.1.20:8123</code>. This works only on your home Wi-Fi.</li>
+  <li><strong>At home and away:</strong> your remote address, like <code>https://abcd1234.ui.nabu.casa</code> from Home Assistant Cloud, or your own <code>https://</code> address. Then the list syncs from the store too.</li>
+  </ul>
+  For your safety, Provisions connects with plain <code>http://</code> only on your home network.</li>
+<li>Paste the token and tap <strong>Connect</strong>. The first time, your iPhone asks to let Provisions find devices on your local network: allow it for a home address.</li>
+<li>Check that <strong>Grocery list</strong> shows Groceries and <strong>Meals</strong> shows Meals, and turn <strong>Meal sensors</strong> on or off. "Last synced" means it's working.</li>
+</ol>
+
+<h3>What syncs, and when</h3>
+<ul>
+<li><strong>The grocery list, both ways.</strong> Each row shows as "Ground beef, 1 lb", checked off when it's in your cart. Check an item off or reopen it in Home Assistant and the List follows. Anything you add there is typed onto the List as you wrote it ("2 limes" is 2 limes). Removing an unchecked item in Home Assistant takes it off the List. Clearing completed items there leaves your cart alone.</li>
+<li><strong>The meals calendar.</strong> Every planned meal for the next two weeks, from when to start cooking until mealtime. A recipe that takes over an hour says when to start it.</li>
+<li><strong>Sensors:</strong> <code>sensor.provisions_tonight</code> (tonight's dinner, with tomorrow's), <code>sensor.provisions_start_by</code> (when to start it, as a time) and <code>sensor.provisions_list_left</code> (what's left on the list).</li>
+<li><strong>When:</strong> whenever the app is open. Changes go out a moment after you make them. While the List is open it checks Home Assistant every 15 seconds to a minute, more often while you shop. Changes from your household's other phone go out when they reach yours. iOS doesn't let apps run all the time, so something checked off in Home Assistant reaches your phone the next time you open Provisions.</li>
+<li><strong>Two phones:</strong> each person can connect their own phone to the same Home Assistant. Each item is tagged, so you never get two copies.</li>
+</ul>
+
+<h3>Ideas</h3>
+<ul>
+<li><strong>A kitchen dashboard:</strong> add a To-do list card for Groceries, a Calendar card for Meals, and an Entity card for <code>sensor.provisions_tonight</code>.</li>
+<li><strong>By voice:</strong> Home Assistant's Assist adds to any to-do list: "Add milk to the Groceries list".</li>
+<li><strong>A reminder to start dinner:</strong> an automation that speaks 15 minutes before a long recipe needs to start:
+<pre><code>triggers:
+  - trigger: calendar
+    event: start
+    entity_id: calendar.meals
+    offset: "-0:15:0"
+actions:
+  - action: tts.speak
+    target:
+      entity_id: tts.home_assistant_cloud
+    data:
+      media_player_entity_id: media_player.kitchen
+      message: "Time to start {{ trigger.calendar_event.summary }}."</code></pre>
+Swap in your own speaker and voice. Home Assistant reads calendars every 15 minutes, so an event made less than 15 minutes ahead may not trigger.</li>
+</ul>
+
+<h3>If it doesn't work</h3>
+<ul>
+<li><strong>"Couldn't reach Home Assistant":</strong> for a <code>.local</code> or IP address, be on your home Wi-Fi, and check that Local Network is on for Provisions in the Settings app (Privacy &amp; Security → Local Network). Away from home, use your remote <code>https://</code> address.</li>
+<li><strong>"Home Assistant didn't accept the token":</strong> it was deleted or mistyped. Disconnect, make a new token, and connect again.</li>
+<li><strong>"Meal sensors need a token from a Home Assistant administrator":</strong> the list and calendar still sync. Use an administrator's token for the sensors, or turn them off.</li>
+<li><strong>The sensors disappeared:</strong> Home Assistant forgets them when it restarts. Opening Provisions sends them again.</li>
+<li><strong>Stopping:</strong> <em>Disconnect</em> forgets the token on your phone. What's in Home Assistant stays as it is.</li>
+</ul>
+
 <h2>Deleting your data</h2>
 <p>Deleted recipes go to Recently Deleted for 30 days. To remove everything from iCloud: Settings → your name → iCloud → Manage Storage → Provisions → Delete Data. See the <a href="../privacy/">privacy policy</a> for what's stored where.</p>
 
