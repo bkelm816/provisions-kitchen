@@ -10,7 +10,7 @@
 <main>
 <p class="app"><a href="../support/">Provisions Kitchen</a></p>
 <h1>Privacy Policy</h1>
-<p class="meta">Effective November 4, 2026</p>
+<p class="meta">Effective November 30, 2026</p>
 
 <p>Provisions Kitchen ("Provisions") plans a household's meals, builds the grocery list, and estimates what it costs at a Kroger-family store, such as Kroger or Harris Teeter, or at Walmart. It's made by Brandon Kelm, an individual developer. Questions or requests: <a href="mailto:bkelm816@gmail.com">bkelm816@gmail.com</a>.</p>
 
@@ -30,7 +30,8 @@
 <li><strong>Grocery item names</strong>, such as "black beans", to search for products.</li>
 <li><strong>Kroger or Walmart product numbers</strong>, to look up their prices.</li>
 </ul>
-<p>The server never receives your name, Apple ID, email, contacts, or your recipes and plans. It doesn't log who asked for what.</p>
+<p>For prices, the server never receives your name, Apple ID, email, contacts, or your recipes and plans. It doesn't log who asked for what. (Household notices, below, are the one thing that passes through it with a first name and a meal in it.)</p>
+<p><strong>Household notices.</strong> So that a household notice reaches the other phones even when Provisions is closed there, the phone that made the change sends the notice to the server, which passes it to Apple's push service once it's due. The server receives the notice's text (for example "Sam added Chicken Tacos to Tuesday dinner" and "5 new things on the list"), each phone's push address from Apple (a device token), and your household and you as scrambled one-way codes made on the phone, never your Apple ID or iCloud names. It keeps a notice only until it's sent, and never more than a day, and a phone's push address until 60 days after the app was last opened on it. Nothing it logs includes a notice's text. Turning off household notices in Settings → Notifications takes this phone's push address back.</p>
 <p>The server keeps Kroger's and Walmart's answers for a while, so it doesn't have to ask them again: store lists for up to 90 days, product searches and prices for up to 30 days, and less when Kroger asks for less. They're deleted automatically. These copies are keyed by ZIP code, store, search words or product number, never by person.</p>
 <p><strong>App check.</strong> So that only the real app can use the price server, the app proves to it that it's the genuine Provisions on a real Apple device, using Apple's App Attest. For that, the server keeps a random key that your copy of the app created, with its public half and a counter. It's kept apart from everything the app asks for and isn't linked to you. It's deleted automatically after a year without use, and deleting the app makes a new one if you install it again.</p>
 <p><strong>Price history.</strong> The server keeps the prices it fetched from Kroger for up to a year, with Kroger's permission, to tell you when a price is the lowest in 8 weeks. That history holds only products, stores and prices, nothing about any user. It keeps no history of Walmart's prices.</p>
@@ -50,9 +51,11 @@
 <h2>What stays on your phone</h2>
 <ul>
 <li><strong>Screenshots</strong> you import are read on the device, with Apple's Vision and, on supported devices, Apple Intelligence. They're never uploaded.</li>
+<li><strong>Receipts</strong> you scan or pick from Photos are read on the device the same way, and never reach my server. The trip they make (the store, the day, the totals, and each item, coupon and charge with its price) is saved in your iCloud and shared with your household, like your lists. The lines about the payment, your card and your loyalty number aren't saved as text. For now the receipt's photo is kept with the trip, in your iCloud, so it can be read again; it shows whatever the paper shows, such as the last four digits of your card.</li>
 <li><strong>Your location</strong>, if you turn it on in Settings, is used for the weather on your plan and to find nearby stores. Coordinates go only to Apple (WeatherKit and Maps). Only a ZIP code reaches my server.</li>
-<li><strong>Notifications</strong> (cooking timers, start-by reminders, the shopping reminder, and household notices when someone else plans a meal or adds to the list) are made on the phone. A household notice is posted after iCloud brings the other person's change, as it already does to keep your phones in step. Nothing is sent from my server, and it never learns who's in your household.</li>
+<li><strong>Notifications</strong> (cooking timers, start-by reminders, the shopping reminder, and household notices when someone else changes the week, adds to the list, or adds a recipe) are made on the phone. A household notice is written by the phone of the person who made the change and pushed to the others through my server and Apple's push service (see Household notices above), so it arrives even when Provisions is closed. If that can't happen, the other phone writes the notice itself after iCloud brings the change, as it does to keep your phones in step.</li>
 <li><strong>Recipe pages</strong>: when you import a recipe from a link, your phone fetches that page directly from its website, like a browser would. The website sees an ordinary visit.</li>
+<li><strong>Home Assistant</strong>: if you connect your own Home Assistant in Settings, your grocery list, the next two weeks' planned meals and tonight's dinner go from your phone to the address you give, and nowhere else. Items added there come back the same way. Your access token stays in this phone's Keychain. Nothing about it reaches my server.</li>
 </ul>
 
 <h2>Keeping and deleting your data</h2>
